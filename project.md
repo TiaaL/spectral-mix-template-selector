@@ -236,12 +236,12 @@ B 不按规则命中数判定，改用 `b_evidence_groups(metrics)` 返回的独
 
 文件：`scripts/capture_feishu_sheet.js`。
 
-它通过 Playwright 启动持久化、非 headless 的本机 Chrome，允许人工登录固定的飞书页面，并保存：
+它通过 Playwright 启动持久化、非 headless 的本机 Chrome，允许人工登录运行时传入的飞书页面，并保存：
 
 - 页面正文、标题、URL、HTML、整页截图；
 - content-type 和内容看起来相关的网络响应文本。
 
-目标 URL、输出目录、持久化 profile 路径和 macOS Chrome 可执行路径均硬编码。脚本最长轮询约 5 分钟，识别到相关页面内容后再等待 30 秒。该脚本是一次性数据辅助工具，不参与分类运行链路。
+目标 URL 由命令行参数提供；输出目录、持久化 profile 路径和 macOS Chrome 可执行路径使用脚本默认值。脚本最长轮询约 5 分钟，识别到相关页面内容后再等待 30 秒。该脚本是一次性数据辅助工具，不参与分类运行链路。
 
 ### 7.4 回归基线
 
@@ -311,7 +311,7 @@ python3 batch_analyze_spectrum.py PATH... [批量和分析参数]
 python3 batch_analyze.py PATH... [同上，兼容入口]
 python3 download_reconstruct_audio.py FILE.xlsx [解析/下载参数]
 python3 tests/capture_baseline.py [--check]
-node scripts/capture_feishu_sheet.js
+node scripts/capture_feishu_sheet.js '<feishu-url>'
 ```
 
 详细参数以各脚本 `parse_args` 和 `--help` 为准；面向用户的示例在 `README.md`。
