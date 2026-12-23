@@ -263,18 +263,18 @@ row_0008_xxx.wav
 
 ## 抓取飞书表
 
-`scripts/capture_feishu_sheet.js` 会打开一个持久化 Chrome profile，访问脚本内置的飞书 wiki/sheet 页面，并保存页面文本、HTML、截图和相关网络响应。
+`scripts/capture_feishu_sheet.js` 会打开一个持久化 Chrome profile，访问运行时传入的飞书 wiki/sheet 页面，并保存页面文本、HTML、截图和相关网络响应。
 
 运行：
 
 ```bash
-node scripts/capture_feishu_sheet.js
+node scripts/capture_feishu_sheet.js '<feishu-url>'
 ```
 
 输出目录：
 
 ```text
-downloads/feishu_e5973a_capture/
+downloads/feishu_capture/
 ├── page_text.txt
 ├── page_title.txt
 ├── page_url.txt
