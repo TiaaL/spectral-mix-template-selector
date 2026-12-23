@@ -3,9 +3,12 @@ const path = require("path");
 
 const { chromium } = require("playwright");
 
-const targetUrl =
-  "https://quvideo.feishu.cn/wiki/LCOAwSdYNixFtlk0dAicrueRndh?sheet=e5973a";
-const outDir = path.resolve("downloads/feishu_e5973a_capture");
+const targetUrl = process.argv[2];
+if (!targetUrl) {
+  console.error("Usage: node scripts/capture_feishu_sheet.js <feishu-url>");
+  process.exit(1);
+}
+const outDir = path.resolve("downloads/feishu_capture");
 const responseDir = path.join(outDir, "responses");
 
 fs.mkdirSync(responseDir, { recursive: true });
@@ -23,7 +26,7 @@ function looksUseful(url, text) {
 
 (async () => {
   const context = await chromium.launchPersistentContext(
-    path.resolve(".tmp/feishu-profile-e5973a"),
+    path.resolve(".tmp/feishu-profile"),
     {
       headless: false,
       executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
